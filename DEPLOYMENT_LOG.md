@@ -74,3 +74,10 @@
 - **Command:** `create_repo('sharad241205/indic-climate-stance', repo_type='space', space_sdk='gradio')`
 - **Result:** `402 Payment Required` — *"Static Spaces are free for everyone, but hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription. Subscribe at https://huggingface.co/pro"*
 - **Status:** Blocked by Hugging Face PRO paywall for Gradio/Docker compute Spaces. All weights and the `hf_space/` bundle are ready to deploy immediately if PRO is enabled or on any free GPU/CPU host (e.g., Google Colab / Lightning AI) using `WEIGHTS_REPO=sharad241205/indic-climate-stance-weights`.
+
+---
+
+## Static Space Deployment (Complete)
+- **Space URL:** `https://huggingface.co/spaces/sharad241205/indic-climate-stance`
+- **SDK:** `static` (`hf_static_space/index.html`, `hf_static_space/README.md`, `hf_static_space/model_architecture_diagram.png`)
+- **How Live Inference Works:** Because Static Spaces have no Python server, the page displays the project overview, verified metrics table, architecture diagram, and connects via `@gradio/client` to any running Gradio backend URL (e.g. `python app.py --share` or Google Colab) for Single Sentence and Batch CSV (`input.csv` -> `output_<group_id>.csv`) predictions.

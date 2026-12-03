@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detecting Stance in Media on Global Warming for Indic Languages</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #0d5c56;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 28px 18px 60px; }
+    header {
+      background: linear-gradient(135deg, #0f172a, #0f766e);
+      color: #fff;
+      padding: 28px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.96rem; }
+    .team { margin-top: 12px; font-size: 0.85rem; color: #e2e8f0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status { font-size: 0.9rem; color: var(--muted); margin-top: 10px; white-space: pre-wrap; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #ccfbf1;
+      color: #115e59;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; }
+    img.diagram { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+    .links a { color: #0f766e; font-weight: 600; text-decoration: none; margin-right: 16px; }
+    .links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Detecting Stance in Media on Global Warming for Indic Languages</h1>
+      <p>Leakage-Free Multi-Layer Bilingual Pipeline (Hindi &amp; Bengali) — Against · Favour · Neutral</p>
+      <div class="team">
+        Team: Sharad Acharya (S24CSEU0494) · Shivankar Sharma (S24CSEU0509) · Saksham Sahore (S24CSEU0447) · Samagra Gulati (S24CSEU0451)
+      </div>
+    </header>
+
+    <div class="card links">
+      <a href="https://github.com/SharadAcharya2005/Detecting-Stance-in-Media-on-Global-Warming-for-Indic-Languages" target="_blank">GitHub Repository</a>
+      <a href="https://huggingface.co/sharad241205/indic-climate-stance-weights" target="_blank">HF Model Weights</a>
+    </div>
+
+    <div class="card">
+      <h2>1. Connect Inference Backend (Gradio / Colab API URL)</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">
+        Hugging Face Static Spaces run in-browser without a Python server. Paste your live Gradio URL
+        (from <code>python app.py --share</code> or Google Colab) below to run live predictions.
+      </p>
+      <label for="apiUrl">Backend URL</label>
+      <input id="apiUrl" type="url" placeholder="https://xxxxxxxxxxxx.gradio.live" />
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h2>2A. Single Sentence Prediction</h2>
+        <label for="singleText">Hindi or Bengali Sentence</label>
+        <textarea id="singleText" rows="3" placeholder="उदाहरण: ग्लोबल वार्मिंग वास्तव में एक गंभीर समस्या है।"></textarea>
+        <label for="singleModel">Model / Layer</label>
+        <select id="singleModel">
+          <option>Final Production (Best — XLM-R-Large + Layer 2 Ensemble)</option>
+          <option>All of Above (Compare All Models)</option>
+          <option>Layer 1: Word2Vec + Linear SVM</option>
+          <option>Layer 2: IndicBERTv2</option>
+          <option>Layer 2: XLM-R-Base</option>
+          <option>Layer 2: Soft Ensemble</option>
+          <option>Layer 2+: XLM-RoBERTa-Large</option>
+        </select>
+        <button id="singleBtn" onclick="runSingle()">Predict Stance</button>
+        <div id="singleStatus" class="status"></div>
+      </div>
+
+      <div class="card">
+        <h2>2B. Batch CSV Evaluation (input.csv &rarr; output_&lt;group_id&gt;.csv)</h2>
+        <label for="groupId">Group ID</label>
+        <input id="groupId" type="text" value="group_1" />
+        <label for="csvModel">Model / Layer</label>
+        <select id="csvModel">
+          <option>Final Production (Best — XLM-R-Large + Layer 2 Ensemble)</option>
+          <option>All of Above (Compare All Models)</option>
+          <option>Layer 1: Word2Vec + Linear SVM</option>
+          <option>Layer 2: IndicBERTv2</option>
+          <option>Layer 2: XLM-R-Base</option>
+          <option>Layer 2: Soft Ensemble</option>
+          <option>Layer 2+: XLM-RoBERTa-Large</option>
+        </select>
+        <label for="csvFile">Upload input.csv (Id, text)</label>
+        <input id="csvFile" type="file" accept=".csv" style="margin-bottom:14px;" />
+        <button id="csvBtn" onclick="runCsv()">Generate output_&lt;group_id&gt;.csv</button>
+        <div id="csvStatus" class="status"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Verified Held-Out Test Results (1,278 Samples)</h2>
+      <table>
+        <thead>
+          <tr><th>Layer</th><th>Model</th><th>Accuracy</th><th>Macro-F1</th><th>Non-Syn F1</th><th>Hindi F1</th><th>Bengali F1</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Layer 1</td><td>Word2Vec + Linear SVM</td><td>63.22%</td><td>0.6097</td><td>0.5756</td><td>0.5795</td><td>0.6382</td></tr>
+          <tr><td>Layer 2</td><td>IndicBERTv2</td><td>77.00%</td><td>0.7695</td><td>0.6938</td><td>0.7824</td><td>0.7568</td></tr>
+          <tr><td>Layer 2</td><td>XLM-R-Base</td><td>76.29%</td><td>0.7615</td><td>0.6758</td><td>0.7678</td><td>0.7553</td></tr>
+          <tr><td>Layer 2</td><td>Soft Ensemble (w=0.60)</td><td><strong>78.01%</strong></td><td>0.7795</td><td>0.7032</td><td>0.7890</td><td><strong>0.7703</strong></td></tr>
+          <tr><td>Layer 2+</td><td>XLM-R-Large (Hard Negs)</td><td>75.35%</td><td>0.7542</td><td>0.6892</td><td>0.7700</td><td>0.7391</td></tr>
+          <tr><td>Layer 3</td><td>Qwen2.5-1.5B QLoRA</td><td>68.54%</td><td>0.6760</td><td>0.5915</td><td>0.6547</td><td>0.6982</td></tr>
+          <tr><td><strong>Final</strong></td><td><strong>XLM-R-Large (0.40) + L2 (0.60)</strong></td><td>77.93%</td><td><strong>0.7803</strong></td><td><strong>0.7088</strong></td><td><strong>0.7996</strong></td><td>0.7618</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Model Architecture</h2>
+      <img class="diagram" src="model_architecture_diagram.png" alt="Model Architecture Diagram" />
+    </div>
+  </div>
+
+  <script type="module">
+    import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/+esm";
+
+    function getBaseUrl() {
+      const url = document.getElementById("apiUrl").value.trim().replace(/\/+$/, "");
+      if (!url) throw new Error("Please enter a live Gradio backend URL first.");
+      return url;
+    }
+
+    window.runSingle = async () => {
+      const status = document.getElementById("singleStatus");
+      const btn = document.getElementById("singleBtn");
+      try {
+        const baseUrl = getBaseUrl();
+        const text = document.getElementById("singleText").value.trim();
+        const model = document.getElementById("singleModel").value;
+        if (!text) throw new Error("Please enter a sentence.");
+        btn.disabled = true;
+        status.textContent = "Connecting & predicting...";
+        const client = await Client.connect(baseUrl);
+        const res = await client.predict("/predict_single", { text, model_choice: model });
+        status.innerHTML = `<span class="badge">${res.data[0]}</span>`;
+      } catch (err) {
+        status.textContent = "Error: " + (err.message || err);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.runCsv = async () => {
+      const status = document.getElementById("csvStatus");
+      const btn = document.getElementById("csvBtn");
+      try {
+        const baseUrl = getBaseUrl();
+        const fileInput = document.getElementById("csvFile");
+        if (!fileInput.files.length) throw new Error("Please select a CSV file.");
+        const file = fileInput.files[0];
+        const groupId = document.getElementById("groupId").value.trim() || "group_1";
+        const model = document.getElementById("csvModel").value;
+        btn.disabled = true;
+        status.textContent = "Uploading & running inference...";
+        const client = await Client.connect(baseUrl);
+        const res = await client.predict("/predict_csv", {
+          csv_file: file,
+          group_id: groupId,
+          model_choice: model,
+          output_format: "Submission Format (Id, label only)",
+          label_style: "Text (Against / Favour / Neutral)",
+          text_col_input: "auto",
+        });
+        const fileOut = res.data[2];
+        const dlUrl = fileOut?.url || (fileOut?.path ? `${baseUrl}/gradio_api/file=${fileOut.path}` : null);
+        status.innerHTML = `${res.data[0]}${dlUrl ? `<br><a href="${dlUrl}" download="output_${groupId}.csv">Download output_${groupId}.csv</a>` : ""}`;
+      } catch (err) {
+        status.textContent = "Error: " + (err.message || err);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
