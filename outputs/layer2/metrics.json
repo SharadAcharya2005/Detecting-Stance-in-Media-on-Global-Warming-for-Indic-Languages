@@ -1,0 +1,83 @@
+{
+  "layer": "Layer 2: Base Transformers",
+  "blend_weight_indicbertv2": 0.6,
+  "blend_weight_xlmr_base": 0.4,
+  "indicbertv2_val": {
+    "split": "val",
+    "n_samples": 1266,
+    "accuracy": 0.8665086887835703,
+    "macro_f1": 0.8654589037068026,
+    "weighted_f1": 0.8668660559935277,
+    "non_synthetic_macro_f1": 0.8092206879992844,
+    "non_synthetic_accuracy": 0.8178807947019867,
+    "hindi_macro_f1": 0.849638423305796,
+    "hindi_accuracy": 0.8523809523809524,
+    "bengali_macro_f1": 0.8810769989187399,
+    "bengali_accuracy": 0.8805031446540881
+  },
+  "indicbertv2_test": {
+    "split": "test",
+    "n_samples": 1278,
+    "accuracy": 0.7699530516431925,
+    "macro_f1": 0.7695070703532858,
+    "weighted_f1": 0.7695120551467307,
+    "non_synthetic_macro_f1": 0.6938001509267967,
+    "non_synthetic_accuracy": 0.7044989775051125,
+    "hindi_macro_f1": 0.7824480051457012,
+    "hindi_accuracy": 0.7811023622047244,
+    "bengali_macro_f1": 0.7567885362971908,
+    "bengali_accuracy": 0.7589424572317263
+  },
+  "xlmr_base_val": {
+    "split": "val",
+    "n_samples": 1266,
+    "accuracy": 0.84913112164297,
+    "macro_f1": 0.8471816150421247,
+    "weighted_f1": 0.8488894825453752,
+    "non_synthetic_macro_f1": 0.8011811854039234,
+    "non_synthetic_accuracy": 0.8068432671081678,
+    "hindi_macro_f1": 0.8486672066018915,
+    "hindi_accuracy": 0.8523809523809524,
+    "bengali_macro_f1": 0.8460098570243497,
+    "bengali_accuracy": 0.8459119496855346
+  },
+  "xlmr_base_test": {
+    "split": "test",
+    "n_samples": 1278,
+    "accuracy": 0.7629107981220657,
+    "macro_f1": 0.7614663233962817,
+    "weighted_f1": 0.7620842616147879,
+    "non_synthetic_macro_f1": 0.6757797086003351,
+    "non_synthetic_accuracy": 0.6901840490797546,
+    "hindi_macro_f1": 0.7677591476444174,
+    "hindi_accuracy": 0.768503937007874,
+    "bengali_macro_f1": 0.7552817617165443,
+    "bengali_accuracy": 0.7573872472783826
+  },
+  "soft_ensemble_val": {
+    "split": "val",
+    "n_samples": 1266,
+    "accuracy": 0.8649289099526066,
+    "macro_f1": 0.8646170137653524,
+    "weighted_f1": 0.865512774792285,
+    "non_synthetic_macro_f1": 0.8146163987786298,
+    "non_synthetic_accuracy": 0.8200883002207505,
+    "hindi_macro_f1": 0.8497613117476132,
+    "hindi_accuracy": 0.8523809523809524,
+    "bengali_macro_f1": 0.8792490375481226,
+    "bengali_accuracy": 0.8773584905660378
+  },
+  "soft_ensemble_test": {
+    "split": "test",
+    "n_samples": 1278,
+    "accuracy": 0.7801251956181534,
+    "macro_f1": 0.7795144890727467,
+    "weighted_f1": 0.7794761702784258,
+    "non_synthetic_macro_f1": 0.7032173047638891,
+    "non_synthetic_accuracy": 0.7147239263803681,
+    "hindi_macro_f1": 0.7889543171869864,
+    "hindi_accuracy": 0.7874015748031497,
+    "bengali_macro_f1": 0.7703278395344842,
+    "bengali_accuracy": 0.7729393468118196
+  }
+}

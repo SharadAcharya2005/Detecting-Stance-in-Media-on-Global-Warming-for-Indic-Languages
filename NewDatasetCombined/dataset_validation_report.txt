@@ -1,0 +1,18 @@
+DATASET COMBINATION & LEAKAGE VALIDATION REPORT
+=======================================================
+Total rows: 9200 (expected 9200)
+output.csv rows (unpivoted): 4600 (expected 4600)
+GWSD_Hindi_Bengali_4600_mixed.csv rows: 4600 (expected 4600)
+Languages: {'Hindi': 4600, 'Bengali': 4600}
+English columns removed: True
+All 8 worker columns (worker_0..worker_7) preserved exactly: True
+output.csv aggregate NaN counts (expected 500 each after unpivot): {'disagree': 500, 'agree': 500, 'neutral': 500}
+Held-out guids preserved: 200 (expected 200), rows=400, all in test=True
+Groups spanning multiple splits (leakage): 0 (expected 0)
+Normalized sentence overlap (train-val / train-test / val-test): 0 / 0 / 0 (expected 0 / 0 / 0)
+Synthetic 3-word templates spanning multiple splits: 0 (expected 0)
+
+Split distribution:
+  train: 6656 (72.35%) | languages={'Hindi': 3335, 'Bengali': 3321} | sources={'GWSD_Hindi_Bengali_4600_mixed.csv': 3528, 'output.csv': 3128}
+  val  : 1266 (13.76%) | languages={'Bengali': 636, 'Hindi': 630} | sources={'GWSD_Hindi_Bengali_4600_mixed.csv': 636, 'output.csv': 630}
+  test : 1278 (13.89%) | languages={'Bengali': 643, 'Hindi': 635} | sources={'output.csv': 842, 'GWSD_Hindi_Bengali_4600_mixed.csv': 436}

@@ -1,0 +1,35 @@
+{
+  "layer": "Layer 2+: Upgraded Transformer",
+  "model": "XLM-RoBERTa-Large (Bilingual + Hard Negs)",
+  "hard_negative_stats": {
+    "total_train": 6545,
+    "hard_misclassified": 518,
+    "borderline": 1042
+  },
+  "val": {
+    "split": "val",
+    "n_samples": 1266,
+    "accuracy": 0.8665086887835703,
+    "macro_f1": 0.8648538137458143,
+    "weighted_f1": 0.8672208085422339,
+    "non_synthetic_macro_f1": 0.8047659133616875,
+    "non_synthetic_accuracy": 0.8156732891832229,
+    "hindi_macro_f1": 0.8565991697261445,
+    "hindi_accuracy": 0.8587301587301587,
+    "bengali_macro_f1": 0.8730168324517674,
+    "bengali_accuracy": 0.8742138364779874
+  },
+  "test": {
+    "split": "test",
+    "n_samples": 1278,
+    "accuracy": 0.7535211267605634,
+    "macro_f1": 0.7541500986678419,
+    "weighted_f1": 0.7526173455052887,
+    "non_synthetic_macro_f1": 0.689162404905478,
+    "non_synthetic_accuracy": 0.696319018404908,
+    "hindi_macro_f1": 0.7699576220292053,
+    "hindi_accuracy": 0.7653543307086614,
+    "bengali_macro_f1": 0.7391481153147451,
+    "bengali_accuracy": 0.7418351477449455
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "layer": "Layer 3: QLoRA LLM",
+  "model": "Bilingual Qwen2.5-1.5B QLoRA",
+  "val": {
+    "split": "val",
+    "n_samples": 1266,
+    "accuracy": 0.7748815165876777,
+    "macro_f1": 0.7601661190826596,
+    "weighted_f1": 0.7702942800143115,
+    "non_synthetic_macro_f1": 0.7300904036064071,
+    "non_synthetic_accuracy": 0.7516556291390728,
+    "hindi_macro_f1": 0.7606546058878069,
+    "hindi_accuracy": 0.7777777777777778,
+    "bengali_macro_f1": 0.759590017825312,
+    "bengali_accuracy": 0.7720125786163522
+  },
+  "test": {
+    "split": "test",
+    "n_samples": 1278,
+    "accuracy": 0.6854460093896714,
+    "macro_f1": 0.6759821648250958,
+    "weighted_f1": 0.6860350459439002,
+    "non_synthetic_macro_f1": 0.5914788224149818,
+    "non_synthetic_accuracy": 0.6104294478527608,
+    "hindi_macro_f1": 0.6546775971589338,
+    "hindi_accuracy": 0.6708661417322834,
+    "bengali_macro_f1": 0.6981568615525849,
+    "bengali_accuracy": 0.6998444790046656
+  }
+}

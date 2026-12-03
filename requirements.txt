@@ -1,0 +1,12 @@
+gradio==6.33.0
+torch
+transformers
+peft
+accelerate
+scikit-learn
+gensim
+pandas
+numpy
+joblib
+sentencepiece
+protobuf
