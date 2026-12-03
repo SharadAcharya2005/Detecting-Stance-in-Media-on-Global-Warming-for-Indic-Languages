@@ -1,0 +1,14 @@
+gradio==6.33.0
+torch>=2.2.0
+transformers==5.25.0
+peft==0.22.0
+accelerate==1.16.0
+huggingface_hub>=0.24.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+protobuf
+numpy==2.3.2
+pandas==2.3.2
+scikit-learn==1.8.0
+joblib==1.5.3
+gensim==4.4.0

@@ -7,5 +7,6 @@ outputs/ui_predictions/
 outputs/unseen_*
 NewDatasetCombined/unseen_*
 outputs/layer2/*/best_model/model.safetensors
+weights_bundle/
 .DS_Store
 Thumbs.db
