@@ -303,10 +303,14 @@ def build_ui() -> gr.Blocks:
 
 
 if __name__ == "__main__":
+    import sys
+
     demo = build_ui()
     on_hf_spaces = bool(os.environ.get("SPACE_ID"))
+    use_share = ("--share" in sys.argv) or (os.environ.get("GRADIO_SHARE") == "1")
     demo.launch(
-        server_name="0.0.0.0" if on_hf_spaces else "127.0.0.1",
-        server_port=int(os.environ.get("PORT", 7860)) if on_hf_spaces else None,
+        server_name="0.0.0.0" if (on_hf_spaces or use_share) else "127.0.0.1",
+        server_port=int(os.environ.get("PORT", 7860)) if (on_hf_spaces or use_share) else None,
+        share=use_share,
         inbrowser=False,
     )
